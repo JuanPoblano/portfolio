@@ -1,5 +1,6 @@
 import { syncThemeControl } from "./theme";
 import { editorial } from "../i18n/editorial";
+import { v2 } from "../i18n/v2";
 
 import {
   translations,
@@ -27,6 +28,7 @@ function getInitialLanguage(): Language {
 }
 
 function getTranslation(language: Language, key: string): string | undefined {
+  if (v2[language]?.[key] !== undefined) return v2[language][key];
   if (editorial[language]?.[key] !== undefined) return editorial[language][key];
   const parts = key.split(".");
   let value: unknown = translations[language];
