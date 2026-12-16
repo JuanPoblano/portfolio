@@ -1,5 +1,6 @@
 import { syncThemeControl } from "./theme";
 import { editorial } from "../i18n/editorial";
+import { v2 } from "../i18n/v2";
 
 import {
   translations,
@@ -21,12 +22,12 @@ function getInitialLanguage(): Language {
     // Continue with browser language detection.
   }
 
-  const browserLanguage = navigator.language.toLowerCase().split("-")[0];
-
-  return isLanguage(browserLanguage) ? browserLanguage : "en";
+  // English is the default until the visitor explicitly chooses another language.
+  return "en";
 }
 
 function getTranslation(language: Language, key: string): string | undefined {
+  if (v2[language]?.[key] !== undefined) return v2[language][key];
   if (editorial[language]?.[key] !== undefined) return editorial[language][key];
   const parts = key.split(".");
   let value: unknown = translations[language];

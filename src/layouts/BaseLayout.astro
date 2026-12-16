@@ -8,8 +8,8 @@ interface Props {
 }
 
 const {
-  title = "Juan Poblano | Engineering Portfolio",
-  description = "Juan Poblano — final-year Computer Systems Engineering student. Telemetry, avionics, software and connected systems. Seeking university internships in Spain.",
+  title = "Juan Poblano | Software QA, IT Support & Systems Engineering",
+  description = "Juan Poblano — final-year Computer Systems Engineering student based in Spain. Technical support experience, avionics background and software projects. Open to junior roles and engineering internships.",
 } = Astro.props;
 const site = Astro.site ?? new URL("https://juanpoblano.github.io");
 const pageUrl = new URL(import.meta.env.BASE_URL, site);
@@ -25,10 +25,12 @@ const previewImage = new URL("images/aircraft-systems/overview.png", pageUrl);
       try { document.documentElement.dataset.theme = localStorage.getItem('juan-theme') === 'light' ? 'light' : 'dark'; } catch {}
     </script>
     <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={pageUrl.href} />
     <meta name="theme-color" content="#0d0c11" />
     <title>{title}</title>
-    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon-jp-mark.svg`} />
-    <link rel="icon" type="image/png" sizes="256x256" href={`${import.meta.env.BASE_URL}favicon-jp-mark.png`} />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+    
     <link rel="apple-touch-icon" href={`${import.meta.env.BASE_URL}favicon-jp-mark.png`} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -36,7 +38,7 @@ const previewImage = new URL("images/aircraft-systems/overview.png", pageUrl);
     <meta property="og:locale" content="en_US" />
     <meta property="og:url" content={pageUrl.href} />
     <meta property="og:image" content={previewImage.href} />
-    <meta property="og:image:alt" content="Aircraft simulator overview dashboard showing synthetic flight telemetry." />
+    <meta property="og:image:alt" content="Juan Poblano — Software QA, IT Support and Systems Engineering portfolio." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
