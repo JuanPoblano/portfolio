@@ -38,6 +38,19 @@ const navigation = [
     toggle.setAttribute("aria-expanded", String(!isOpen));
     navigation?.classList.toggle("open", !isOpen);
   });
+  if ("IntersectionObserver" in window) {
+    const sections = document.querySelectorAll<HTMLElement>("main > section[id]");
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        navigation?.querySelectorAll<HTMLAnchorElement>("a[href^='#']").forEach(link => {
+          if (link.hash === `#${entry.target.id}`) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        });
+      }
+    }, {rootMargin:"-20% 0px -65% 0px"});
+    sections.forEach(section => observer.observe(section));
+  }
   navigation?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
     navigation.classList.remove("open");
     toggle?.setAttribute("aria-expanded", "false");
@@ -52,6 +65,7 @@ const navigation = [
 .navigation a:hover,.navigation a[aria-current="location"]{color:var(--accent)}
 .header-actions{display:flex;align-items:center;gap:10px;order:3}
 .theme-toggle{display:flex;align-items:center;justify-content:center;min-height:42px;min-width:42px;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--text);cursor:pointer}
+.theme-moon{display:none}[data-theme="light"] .theme-sun{display:none}[data-theme="light"] .theme-moon{display:block}
 .language-switcher{display:flex;align-items:center;gap:2px;border:1px solid var(--border);border-radius:8px;padding:3px}
 .language-switcher button{padding:7px;min-height:34px;border:0;border-radius:5px;background:transparent;color:var(--muted);font-size:.72rem;font-weight:650;cursor:pointer}
 .language-switcher button.active{background:var(--surface-light);color:var(--accent)}
