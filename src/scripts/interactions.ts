@@ -22,9 +22,8 @@ function getInitialLanguage(): Language {
     // Continue with browser language detection.
   }
 
-  const browserLanguage = navigator.language.toLowerCase().split("-")[0];
-
-  return isLanguage(browserLanguage) ? browserLanguage : "en";
+  // English is the default until the visitor explicitly chooses another language.
+  return "en";
 }
 
 function getTranslation(language: Language, key: string): string | undefined {
